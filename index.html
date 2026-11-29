@@ -41,6 +41,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;min-height:cal
 .chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .chip[aria-pressed=true]{outline:2px solid var(--teal)}
 button:focus-visible{outline:3px solid #E39B00;outline-offset:2px}
+.map2d{position:absolute;inset:0;background:#F7F5EF;z-index:5;display:flex;flex-direction:column}
+.map2d[hidden]{display:none}
+.m2tools{display:flex;gap:8px;align-items:center;padding:62px 12px 8px;flex-wrap:wrap}
+.m2tools button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 6px #0002;font:700 22px Inter,sans-serif;color:#1E2B2F;cursor:pointer}
+.m2tools a{margin-left:auto;font:600 14px Inter,sans-serif;color:#0D5C63;background:#fff;padding:12px 14px;border-radius:999px;box-shadow:0 1px 6px #0002;text-decoration:none}
+.m2scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.m2scroll img{display:block;width:100%;height:auto;max-width:none}
+.map2d~.tools,.stage .tools{z-index:6}
 .hint{position:absolute;right:12px;bottom:12px;background:#fffd;color:#1E2B2F;font-size:13px;padding:6px 10px;border-radius:8px;box-shadow:0 1px 4px #0002}
 .fallback{position:absolute;inset:0;display:none;place-items:center;padding:20px;text-align:center;color:#1E2B2F}
 aside{padding:20px;border-left:1px solid var(--line);background:var(--bg);overflow:auto;max-height:calc(100vh - 70px)}
@@ -72,11 +80,15 @@ h2{font:800 15px/1.2 Montserrat,sans-serif;letter-spacing:.02em;margin:22px 0 10
 <div class="stage" id="stage">
   <div id="labels"></div>
   <div class="tools">
-    <div class="seg" role="group" aria-label="Vista"><button id="v3d" aria-pressed="true">Maquete 3D</button><button id="vtop" aria-pressed="false">Vista de cima</button></div>
+    <div class="seg" role="group" aria-label="Vista"><button id="v3d" aria-pressed="true">Maquete 3D</button><button id="vtop" aria-pressed="false">Vista de cima</button><button id="v2d" aria-pressed="false">Mapa 2D</button></div>
     <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     <button class="chip" id="vegbtn" aria-pressed="true"><i style="background:#5B8A47"></i>Vegetação</button>
   </div>
   <div class="hint" id="hint">Arraste para girar · pinça ou roda para aproximar</div>
+  <div class="map2d" id="map2d" hidden>
+    <div class="m2tools"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><a href="mapa2d.jpg" target="_blank" rel="noopener">Abrir em tela cheia</a></div>
+    <div class="m2scroll" id="m2s"><img id="m2img" src="mapa2d.jpg" alt="Mapa 2D da área de abrangência da ESF Lindolfo Ananias Toledo" loading="lazy"></div>
+  </div>
   <div class="fallback" id="fb"><p>Seu aparelho não conseguiu abrir a visualização 3D. Veja abaixo as microáreas e localidades.</p></div>
 </div>
 <aside>
@@ -1291,7 +1303,11 @@ function go(p,t,ms=1100){anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:
 function fly(pl){const t=W3(pl.x,pl.y);go(new THREE.Vector3(t.x+5,t.y+9,t.z+9),t);setView(false)}
 const stop=()=>{ctl.autoRotate=false;const h=document.getElementById('hint');if(h)h.style.opacity=0};
 renderer.domElement.addEventListener('pointerdown',stop);renderer.domElement.addEventListener('wheel',stop,{passive:true});
-function setView(top){document.getElementById('v3d').setAttribute('aria-pressed',!top);document.getElementById('vtop').setAttribute('aria-pressed',top)}
+function setView(top){document.getElementById('v3d').setAttribute('aria-pressed',!top);document.getElementById('vtop').setAttribute('aria-pressed',top);document.getElementById('v2d').setAttribute('aria-pressed',false);document.getElementById('map2d').hidden=true;document.getElementById('chips').style.display='flex';document.getElementById('vegbtn').style.display=''}
+{let zw=100;const img=document.getElementById('m2img'),sc=document.getElementById('m2s');
+ const z=f=>{const cx=(sc.scrollLeft+sc.clientWidth/2)/sc.scrollWidth,cy=(sc.scrollTop+sc.clientHeight/2)/sc.scrollHeight;zw=Math.min(500,Math.max(100,zw*f));img.style.width=zw+'%';sc.scrollLeft=cx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=cy*sc.scrollHeight-sc.clientHeight/2};
+ document.getElementById('zin').onclick=()=>z(1.5);document.getElementById('zout').onclick=()=>z(1/1.5);
+ document.getElementById('v2d').onclick=()=>{for(const id of ['v3d','vtop'])document.getElementById(id).setAttribute('aria-pressed',false);document.getElementById('v2d').setAttribute('aria-pressed',true);document.getElementById('map2d').hidden=false;document.getElementById('chips').style.display='none';document.getElementById('vegbtn').style.display='none';ctl.autoRotate=false;const h=document.getElementById('hint');if(h)h.style.opacity=0}}
 document.getElementById('v3d').onclick=()=>{setView(false);go(home.p.clone(),home.t.clone())};
 document.getElementById('vtop').onclick=()=>{setView(true);go(new THREE.Vector3(0,52,.01),new THREE.Vector3(0,0,0))};
 document.getElementById('mas').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const p=D.places.find(q=>q.n===b.dataset.go);if(p){fly(p);stage.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
