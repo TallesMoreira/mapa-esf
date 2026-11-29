@@ -60,7 +60,31 @@ button:focus-visible{outline:3px solid #E39B00;outline-offset:2px}
 .help{position:absolute;inset:auto 12px 12px 12px;max-width:420px;z-index:7;background:#fff;color:#1E2B2F;border-radius:14px;padding:14px 16px;box-shadow:0 4px 20px #0004;font-size:14px}
 .help ul{margin:8px 0 10px;padding-left:18px}.help li{margin:3px 0}
 .help button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0D5C63;color:#fff;cursor:pointer}
-@media(max-width:600px){.nav{width:180px;right:8px;bottom:8px}.pad{gap:4px;padding:6px}.pad button{height:38px}.hint{display:none}}
+@media(max-width:600px){.nav{width:180px;right:8px;bottom:8px}.pad{gap:4px;padding:6px}.pad button{height:38px}.lb.lm.psf{cursor:pointer;padding:6px 10px}.lb.lm.psf::after{content:" ⓘ"}
+.esf{position:absolute;left:12px;top:60px;z-index:8;width:min(380px,calc(100% - 24px));max-height:calc(100% - 72px);overflow:auto;background:#fff;color:#1E2B2F;border-radius:16px;box-shadow:0 8px 30px #0005}
+.esf[hidden]{display:none}
+.esf img{display:block;width:100%;aspect-ratio:1200/368;object-fit:cover;background:#dfe6e5}
+.esf .x{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fffe;color:#1E2B2F;font:700 24px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 1px 4px #0003}
+.esf .eb{padding:12px 16px 16px}
+.esf h3{margin:0;font:800 18px/1.2 Montserrat,sans-serif;color:#0D5C63}
+.esf .sub{margin:4px 0 0;font-size:13px;color:#5E5A52}
+.esf h4{margin:14px 0 8px;font-size:13px;font-weight:700;color:#5E5A52}
+.ac{border-left:5px solid var(--c);background:#F6F7F4;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.ac b{font-size:15px}.ac .m{font-size:13px;color:#5E5A52}.ac .p{font-size:13px;margin-top:3px}
+@media(max-width:600px){.esf{top:auto;bottom:8px;left:8px;width:calc(100% - 16px);max-height:70%}}
+.hint{display:none}}
+.lb.lm.psf{cursor:pointer;padding:6px 10px}.lb.lm.psf::after{content:" ⓘ"}
+.esf{position:absolute;left:12px;top:60px;z-index:8;width:min(380px,calc(100% - 24px));max-height:calc(100% - 72px);overflow:auto;background:#fff;color:#1E2B2F;border-radius:16px;box-shadow:0 8px 30px #0005}
+.esf[hidden]{display:none}
+.esf img{display:block;width:100%;aspect-ratio:1200/368;object-fit:cover;background:#dfe6e5}
+.esf .x{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fffe;color:#1E2B2F;font:700 24px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 1px 4px #0003}
+.esf .eb{padding:12px 16px 16px}
+.esf h3{margin:0;font:800 18px/1.2 Montserrat,sans-serif;color:#0D5C63}
+.esf .sub{margin:4px 0 0;font-size:13px;color:#5E5A52}
+.esf h4{margin:14px 0 8px;font-size:13px;font-weight:700;color:#5E5A52}
+.ac{border-left:5px solid var(--c);background:#F6F7F4;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.ac b{font-size:15px}.ac .m{font-size:13px;color:#5E5A52}.ac .p{font-size:13px;margin-top:3px}
+@media(max-width:600px){.esf{top:auto;bottom:8px;left:8px;width:calc(100% - 16px);max-height:70%}}
 .hint{position:absolute;left:12px;bottom:12px;background:#fffd;color:#1E2B2F;font-size:13px;padding:6px 10px;border-radius:8px;box-shadow:0 1px 4px #0002}
 .fallback{position:absolute;inset:0;display:none;place-items:center;padding:20px;text-align:center;color:#1E2B2F}
 aside{padding:20px;border-left:1px solid var(--line);background:var(--bg);overflow:auto;max-height:calc(100vh - 70px)}
@@ -118,6 +142,16 @@ h2{font:800 15px/1.2 Montserrat,sans-serif;letter-spacing:.02em;margin:22px 0 10
   <div class="map2d" id="map2d" hidden>
     <div class="m2tools"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><a href="mapa2d.jpg" target="_blank" rel="noopener">Abrir em tela cheia</a></div>
     <div class="m2scroll" id="m2s"><img id="m2img" src="mapa2d.jpg" alt="Mapa 2D da área de abrangência da ESF Lindolfo Ananias Toledo" loading="lazy"></div>
+  </div>
+  <div class="esf" id="esf" hidden role="dialog" aria-labelledby="esft">
+    <button class="x" id="esfx" aria-label="Fechar">×</button>
+    <img src="unidade.jpg" alt="Fachada do Posto de Saúde Dom Viçoso" loading="lazy">
+    <div class="eb">
+      <h3 id="esft">ESF Lindolfo Ananias Toledo</h3>
+      <p class="sub">Posto de Saúde Dom Viçoso · Secretaria Municipal de Saúde de Ervália</p>
+      <h4>Agentes Comunitários de Saúde</h4>
+      <div id="esfacs"></div>
+    </div>
   </div>
   <div class="fallback" id="fb"><p>Seu aparelho não conseguiu abrir a visualização 3D. Veja abaixo as microáreas e localidades.</p></div>
 </div>
@@ -1295,7 +1329,7 @@ const lms=[];
 for(const m of D.landmarks){const p=W3(m.x,m.y);const c=m.id==='psf'?0x0D5C63:0x2F6B3A;
   const st=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.1,6),new THREE.MeshLambertMaterial({color:0x444444}));st.position.set(p.x,p.y+.55,p.z);
   const hd=new THREE.Mesh(new THREE.SphereGeometry(m.id==='psf'?.26:.2,16,12),new THREE.MeshLambertMaterial({color:c}));hd.position.set(p.x,p.y+1.15,p.z);scene.add(st,hd);
-  lms.push({m,v:new THREE.Vector3(p.x,p.y+1.15,p.z)})}
+  lms.push({m,v:new THREE.Vector3(p.x,p.y+1.15,p.z),hd})}
 // Pedra Pico do Cruzeiro
 {const rg=new THREE.SphereGeometry(1,36,28);const p=rg.attributes.position;const cols=[];
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=1+.09*Math.sin(x*6+z*4)+.06*Math.cos(y*9+x*3)+.04*Math.sin(z*13+y*5);if(y<0)y*=.25;p.setXYZ(i,x*1.45*n,y*3.6*n,z*1.25*n);
@@ -1307,7 +1341,7 @@ for(const m of D.landmarks){const p=W3(m.x,m.y);const c=m.id==='psf'?0x0D5C63:0x
 // labels
 const LB=document.getElementById('labels');const tags=[];
 function tag(text,cls,v,data){const d=document.createElement('div');d.className='lb '+cls;d.textContent=text;LB.appendChild(d);tags.push({d,v,data});return d}
-lms.sort((a,b)=>(b.m.id==='psf')-(a.m.id==='psf'));tag('ESF Lindolfo Ananias Toledo','lm psf',lms[0].v,null);
+lms.sort((a,b)=>(b.m.id==='psf')-(a.m.id==='psf'));tag('ESF Lindolfo Ananias Toledo','lm psf',lms[0].v,null).onclick=()=>openESF(true);
 for(const p of D.places){const v=W3(p.x,p.y);v.y+=.4;tag(p.n,'',v,p).onclick=()=>fly(p)}
 for(const l of lms.slice(1)){tag(l.m.name,'lm',l.v,null)}
 tag('Pedra Pico do Cruzeiro','lm rock',rockTop,null);
@@ -1373,7 +1407,19 @@ document.getElementById('vegbtn').onclick=e=>{const b=e.currentTarget,on=b.getAt
  opts.push(...D.landmarks.filter(m=>m.id!=='psf').map(m=>({n:m.name,x:m.x,y:m.y})));
  if(D.waterfall)opts.push({n:'Cachoeira',x:D.waterfall[0],y:D.waterfall[1]});
  sel.innerHTML='<option value="">Ir para…</option>'+opts.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');
- sel.onchange=()=>{const p=opts[+sel.value];if(p)fly(p);sel.value=''};
+ sel.onchange=()=>{const i=+sel.value,p=opts[i];if(p){fly(p);if(i===0)openESF(false)}sel.value=''};
+}
+{const box=document.getElementById('esfacs');const seen2=new Set();
+ box.innerHTML=['mv','ta','va'].map(k=>{const pl=D.places.filter(p=>p.a===k&&!seen2.has(p.n)&&seen2.add(p.n)).map(p=>p.n);
+  return `<div class="ac" style="--c:${ACS[k].col}"><b>${esc(ACS[k].short)}</b> <span class="m">· ${esc(ACS[k].name)}</span><div class="m">${ACS[k].fam} famílias · ${ACS[k].ind} pessoas</div><div class="p">${pl.map(esc).join(' · ')}</div></div>`}).join('');
+ const dlg=document.getElementById('esf');
+ window.openESF=go2=>{dlg.hidden=false;if(go2){const m=lms.find(l=>l.m.id==='psf').m;fly({x:m.x,y:m.y})}};
+ document.getElementById('esfx').onclick=()=>{dlg.hidden=true};
+ addEventListener('keydown',e=>{if(e.key==='Escape')dlg.hidden=true});
+ const rc=new THREE.Raycaster(),mv=new THREE.Vector2(),psfMesh=lms.find(l=>l.m.id==='psf').hd;let down=null;
+ renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+ renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=renderer.domElement.getBoundingClientRect();
+  mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mv,cam);if(rc.intersectObject(psfMesh).length)openESF(true)});
 }
 function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(stage);size();
